@@ -15,6 +15,9 @@ export async function onRequest(context) {
         const admin = await verifyAdmin(pin, env);
         if (!admin) return new Response("Unauthorized", { status: 401 });
 
+                if (action === "login") {
+            return Response.json({ success: true, name: admin.name, full: admin.full });
+        }
         if (action === "adjust") {
             const item = await env.DB.prepare("SELECT * FROM inventory WHERE id = ?").bind(id).first();
             if (!item) return new Response("Item not found", { status: 404 });
