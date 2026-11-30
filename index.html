@@ -255,7 +255,8 @@
                 </div>
                 <div class="space-y-3">
                     <input type="password" id="admin-pin-input" placeholder="Enter PIN" class="w-full bg-slate-900 border border-slate-600 rounded-xl px-4 py-3 text-center text-xl font-mono tracking-widest text-white focus:outline-none focus:border-raf-gold">
-                    <button onclick="unlockAdmin()" class="w-full py-3 bg-raf-gold hover:bg-raf-gold-hover text-raf-900 font-bold rounded-xl transition shadow-lg">
+                    <p id="admin-lock-msg" class="hidden text-sm font-semibold text-rose-300 bg-rose-500/10 border border-rose-500/30 rounded-xl px-4 py-3"></p>
+                    <button id="admin-unlock-btn" onclick="unlockAdmin()" class="w-full py-3 bg-raf-gold hover:bg-raf-gold-hover text-raf-900 font-bold rounded-xl transition shadow-lg disabled:opacity-50 disabled:cursor-not-allowed">
                         Unlock Admin Portal
                     </button>
                 </div>
@@ -611,14 +612,23 @@
 
         async function refreshData() {
             try {
-                const [invRes, ordRes, actRes] = await Promise.all([
-                    fetch('/api/inventory'),
-                    fetch('/api/orders'),
-                    fetch('/api/activity')
-                ]);
+                const invRes = await fetch('/api/inventory');
                 if (invRes.ok) inventory = await invRes.json();
-                if (ordRes.ok) orders = await ordRes.json();
-                if (actRes.ok) activityLog = await actRes.json();
+
+                // Orders and the activity log are private: only fetched once an admin is logged in, and sent with their PIN
+                if (currentAdminPIN) {
+                    const post = (url) => fetch(url, {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify({ action: 'list', pin: currentAdminPIN })
+                    });
+                    const [ordRes, actRes] = await Promise.all([
+                        post('/api/orders'),
+                        (currentAdmin && currentAdmin.full) ? post('/api/activity') : Promise.resolve(null)
+                    ]);
+                    if (ordRes.ok) orders = await ordRes.json();
+                    if (actRes && actRes.ok) activityLog = await actRes.json();
+                }
                 updateStats();
                 renderInventoryTable();
                 renderOrdersTable();
@@ -916,34 +926,82 @@
         }
 
         // STORES IC LOGIC
-        async function unlockAdmin() {
-    const pin = document.getElementById('admin-pin-input').value.trim();
-    try {
-        const res = await fetch('/api/admin', {
-            method: 'POST',
-            headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify({ action: 'login', pin })
-        });
-        if (!res.ok) {
-            showToast('Incorrect Security PIN code.', 'error');
-            return;
-        }
-        const data = await res.json();
-        currentAdminPIN = pin;
-        currentAdmin = { name: data.name, full: data.full };
+        let lockoutTimer = null;
 
-        adminUnlocked = true;
-        document.getElementById('admin-welcome-text').textContent = `Welcome, ${currentAdmin.name}, ${currentAdmin.full ? 'Full Admin' : 'Restricted Admin'}`;
-        applyAdminPermissions();
-        switchAdminTab('orders');
-        document.getElementById('admin-lock-screen').classList.add('hidden');
-        document.getElementById('admin-content').classList.remove('hidden');
-        document.getElementById('admin-badge').classList.remove('hidden');
-        showToast('Admin portal unlocked successfully.', 'success');
-    } catch (err) {
-        showToast('Network error. Please try again.', 'error');
-    }
-}
+        function startLockoutCountdown(seconds) {
+            const btn = document.getElementById('admin-unlock-btn');
+            const input = document.getElementById('admin-pin-input');
+            const msg = document.getElementById('admin-lock-msg');
+            clearInterval(lockoutTimer);
+            let remaining = Math.max(1, parseInt(seconds) || 30);
+            btn.disabled = true;
+            input.disabled = true;
+            input.value = '';
+            msg.classList.remove('hidden');
+
+            const tick = () => {
+                if (remaining <= 0) {
+                    clearInterval(lockoutTimer);
+                    btn.disabled = false;
+                    input.disabled = false;
+                    btn.textContent = 'Unlock Admin Portal';
+                    msg.classList.add('hidden');
+                    return;
+                }
+                const mins = Math.floor(remaining / 60);
+                const secs = String(remaining % 60).padStart(2, '0');
+                msg.textContent = `Too many incorrect attempts. Try again in ${mins}:${secs}.`;
+                btn.textContent = `Locked (${mins}:${secs})`;
+                remaining--;
+            };
+            tick();
+            lockoutTimer = setInterval(tick, 1000);
+        }
+
+        async function unlockAdmin() {
+            const pin = document.getElementById('admin-pin-input').value.trim();
+            try {
+                const res = await fetch('/api/admin', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ action: 'login', pin })
+                });
+
+                if (res.status === 429) {
+                    const d = await res.json().catch(() => ({}));
+                    startLockoutCountdown(d.retryAfter || res.headers.get('Retry-After'));
+                    return;
+                }
+                if (!res.ok) {
+                    const d = await res.json().catch(() => ({}));
+                    let message = 'Incorrect Security PIN code.';
+                    if (typeof d.attemptsLeft === 'number') {
+                        message += d.attemptsLeft === 1
+                            ? ' 1 attempt left before a delay.'
+                            : ` ${d.attemptsLeft} attempts left before a delay.`;
+                    }
+                    document.getElementById('admin-pin-input').value = '';
+                    showToast(message, 'error');
+                    return;
+                }
+                const data = await res.json();
+                currentAdminPIN = pin;
+                currentAdmin = { name: data.name, full: data.full };
+
+                await refreshData(); // now that we are logged in, load the orders (and the log, for the Full Admin)
+
+                adminUnlocked = true;
+                document.getElementById('admin-welcome-text').textContent = `Welcome, ${currentAdmin.name}, ${currentAdmin.full ? 'Full Admin' : 'Restricted Admin'}`;
+                applyAdminPermissions();
+                switchAdminTab('orders');
+                document.getElementById('admin-lock-screen').classList.add('hidden');
+                document.getElementById('admin-content').classList.remove('hidden');
+                document.getElementById('admin-badge').classList.remove('hidden');
+                showToast('Admin portal unlocked successfully.', 'success');
+            } catch (err) {
+                showToast('Network error. Please try again.', 'error');
+            }
+        }
 
         function applyAdminPermissions() {
             const isFull = !!(currentAdmin && currentAdmin.full);
@@ -964,6 +1022,11 @@
             adminUnlocked = false;
             currentAdminPIN = '';
             currentAdmin = null;
+            orders = [];
+            activityLog = [];
+            updateStats();
+            renderOrdersTable();
+            renderActivityLog();
             applyAdminPermissions();
             switchAdminTab('orders');
             document.getElementById('admin-pin-input').value = '';
