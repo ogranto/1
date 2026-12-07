@@ -44,7 +44,7 @@
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div class="flex items-center justify-between h-20">
                 <!-- Squadron Logo & Branding -->
-                <div class="flex items-center space-x-3 cursor-pointer" onclick="switchTab('cadet')">
+                <div class="flex items-center space-x-3 cursor-pointer" data-handler-0="">
                     <img src="https://lh3.googleusercontent.com/gps-cs-s/ANWiy9QAuCtUgc1yn_0YxqyrXJQ0VceVXb1qRFtMT0zWa9SYEoo8s9u1Dwne4od-c3lzQumEaQGJPB5jT434qeysXRMDl3ngxRyoLABWKeVWFwz-NceCdOb5pAlaNcJ_68rSb54vmPWMcYPjgaP0=s1360-w1360-h1020-rw" alt="Squadron logo" class="w-12 h-12 rounded-full object-cover shadow-lg border-2 border-raf-gold/40">
 
                     <div>
@@ -60,11 +60,11 @@
 
                 <!-- Interface Navigation Switcher -->
                 <nav class="flex items-center bg-slate-800/90 p-1.5 rounded-xl border border-slate-700">
-                    <button id="nav-cadet-btn" onclick="switchTab('cadet')" class="flex items-center space-x-2 px-4 py-2 rounded-lg text-sm font-semibold transition-all duration-200 bg-raf-gold text-raf-900 shadow">
+                    <button id="nav-cadet-btn" data-handler-1="" class="flex items-center space-x-2 px-4 py-2 rounded-lg text-sm font-semibold transition-all duration-200 bg-raf-gold text-raf-900 shadow">
                         <i class="fa-solid fa-user-graduate"></i>
                         <span>Cadet Reservation</span>
                     </button>
-                    <button id="nav-admin-btn" onclick="switchTab('admin')" class="hidden flex items-center space-x-2 px-4 py-2 rounded-lg text-sm font-medium text-slate-300 hover:text-white hover:bg-slate-700/50 transition-all duration-200">
+                    <button id="nav-admin-btn" data-handler-2="" class="hidden flex items-center space-x-2 px-4 py-2 rounded-lg text-sm font-medium text-slate-300 hover:text-white hover:bg-slate-700/50 transition-all duration-200">
                         <i class="fa-solid fa-user-shield"></i>
                         <span>Stores IC</span>
                         <span id="admin-badge" class="hidden bg-emerald-500 text-slate-950 text-[10px] px-1.5 py-0.5 rounded-full font-bold">UNLOCKED</span>
@@ -142,13 +142,13 @@
                         <div>
                             <label class="block text-xs font-semibold text-slate-300 uppercase tracking-wider mb-2">Fit / Gender</label>
                             <div class="grid grid-cols-3 gap-3">
-                                <button type="button" onclick="setGenderFilter('Male')" id="fit-male-btn" class="fit-btn flex items-center justify-center gap-2 py-2.5 px-3 rounded-xl border border-slate-600 bg-slate-900 text-slate-300 hover:border-raf-gold transition text-sm font-medium">
+                                <button type="button" data-handler-3="" id="fit-male-btn" class="fit-btn flex items-center justify-center gap-2 py-2.5 px-3 rounded-xl border border-slate-600 bg-slate-900 text-slate-300 hover:border-raf-gold transition text-sm font-medium">
                                     <i class="fa-solid fa-mars text-blue-400"></i> Male / Unisex
                                 </button>
-                                <button type="button" onclick="setGenderFilter('Female')" id="fit-female-btn" class="fit-btn flex items-center justify-center gap-2 py-2.5 px-3 rounded-xl border border-slate-600 bg-slate-900 text-slate-300 hover:border-raf-gold transition text-sm font-medium">
+                                <button type="button" data-handler-4="" id="fit-female-btn" class="fit-btn flex items-center justify-center gap-2 py-2.5 px-3 rounded-xl border border-slate-600 bg-slate-900 text-slate-300 hover:border-raf-gold transition text-sm font-medium">
                                     <i class="fa-solid fa-venus text-pink-400"></i> Female
                                 </button>
-                                <button type="button" onclick="setGenderFilter('All')" id="fit-all-btn" class="fit-btn active flex items-center justify-center gap-2 py-2.5 px-3 rounded-xl border border-raf-gold bg-raf-gold/20 text-white transition text-sm font-medium">
+                                <button type="button" data-handler-5="" id="fit-all-btn" class="fit-btn active flex items-center justify-center gap-2 py-2.5 px-3 rounded-xl border border-raf-gold bg-raf-gold/20 text-white transition text-sm font-medium">
                                     <i class="fa-solid fa-layer-group text-raf-gold"></i> Show All
                                 </button>
                             </div>
@@ -157,7 +157,7 @@
                         <!-- Item Select Dropdown -->
                         <div>
                             <label class="block text-xs font-semibold text-slate-300 uppercase tracking-wider mb-1">Select Garment / Equipment <span class="text-rose-400">*</span></label>
-                            <select id="item-selector" onchange="handleItemChange()" class="w-full bg-slate-900/90 border border-slate-600 rounded-xl px-4 py-3 text-slate-100 focus:outline-none focus:border-raf-gold focus:ring-1 focus:ring-raf-gold text-sm transition font-medium">
+                            <select id="item-selector" data-handler-6="" class="w-full bg-slate-900/90 border border-slate-600 rounded-xl px-4 py-3 text-slate-100 focus:outline-none focus:border-raf-gold focus:ring-1 focus:ring-raf-gold text-sm transition font-medium">
                                 <option value="" disabled selected>-- Select Uniform Item --</option>
                             </select>
                         </div>
@@ -165,13 +165,13 @@
                         <!-- Size Selector -->
                         <div>
                             <label class="block text-xs font-semibold text-slate-300 uppercase tracking-wider mb-1">Available Size <span class="text-rose-400">*</span></label>
-                            <select id="size-selector" onchange="handleSizeChange()" disabled class="w-full bg-slate-900/90 border border-slate-600 rounded-xl px-4 py-3 text-slate-100 focus:outline-none focus:border-raf-gold focus:ring-1 focus:ring-raf-gold text-sm transition font-medium disabled:opacity-50 disabled:cursor-not-allowed">
+                            <select id="size-selector" data-handler-7="" disabled class="w-full bg-slate-900/90 border border-slate-600 rounded-xl px-4 py-3 text-slate-100 focus:outline-none focus:border-raf-gold focus:ring-1 focus:ring-raf-gold text-sm transition font-medium disabled:opacity-50 disabled:cursor-not-allowed">
                                 <option value="" disabled selected>First select an item above...</option>
                             </select>
                         </div>
 
                         <!-- Add to Order Button -->
-                        <button id="add-to-order-btn" type="button" onclick="addToOrder()" disabled class="w-full py-3 px-4 rounded-xl font-semibold text-sm border border-raf-gold text-raf-gold bg-raf-gold/10 hover:bg-raf-gold hover:text-raf-900 disabled:border-slate-700 disabled:text-slate-500 disabled:bg-slate-900 disabled:cursor-not-allowed transition flex items-center justify-center gap-2">
+                        <button id="add-to-order-btn" type="button" data-handler-8="" disabled class="w-full py-3 px-4 rounded-xl font-semibold text-sm border border-raf-gold text-raf-gold bg-raf-gold/10 hover:bg-raf-gold hover:text-raf-900 disabled:border-slate-700 disabled:text-slate-500 disabled:bg-slate-900 disabled:cursor-not-allowed transition flex items-center justify-center gap-2">
                             <i class="fa-solid fa-cart-plus"></i>
                             <span>Add Item to Order</span>
                         </button>
@@ -230,7 +230,7 @@
                         </div>
 
                         <!-- Submit Order Button -->
-                        <button id="reserve-btn" onclick="submitReservation()" disabled class="w-full py-4 px-6 rounded-xl font-bold text-raf-900 bg-raf-gold hover:bg-raf-gold-hover disabled:bg-slate-700 disabled:text-slate-500 disabled:cursor-not-allowed transition duration-200 shadow-xl flex items-center justify-center space-x-2 text-base">
+                        <button id="reserve-btn" data-handler-9="" disabled class="w-full py-4 px-6 rounded-xl font-bold text-raf-900 bg-raf-gold hover:bg-raf-gold-hover disabled:bg-slate-700 disabled:text-slate-500 disabled:cursor-not-allowed transition duration-200 shadow-xl flex items-center justify-center space-x-2 text-base">
                             <i class="fa-solid fa-box-archive"></i>
                             <span>Confirm & Reserve Uniform</span>
                         </button>
@@ -256,7 +256,7 @@
                 <div class="space-y-3">
                     <input type="password" id="admin-pin-input" placeholder="Enter PIN" class="w-full bg-slate-900 border border-slate-600 rounded-xl px-4 py-3 text-center text-xl font-mono tracking-widest text-white focus:outline-none focus:border-raf-gold">
                     <p id="admin-lock-msg" class="hidden text-sm font-semibold text-rose-300 bg-rose-500/10 border border-rose-500/30 rounded-xl px-4 py-3"></p>
-                    <button id="admin-unlock-btn" onclick="unlockAdmin()" class="w-full py-3 bg-raf-gold hover:bg-raf-gold-hover text-raf-900 font-bold rounded-xl transition shadow-lg disabled:opacity-50 disabled:cursor-not-allowed">
+                    <button id="admin-unlock-btn" data-handler-10="" class="w-full py-3 bg-raf-gold hover:bg-raf-gold-hover text-raf-900 font-bold rounded-xl transition shadow-lg disabled:opacity-50 disabled:cursor-not-allowed">
                         Unlock Admin Portal
                     </button>
                 </div>
@@ -276,16 +276,16 @@
                         <h2 class="text-2xl font-bold text-white">Squadron Inventory & Orders</h2>
                     </div>
                     <div class="flex items-center space-x-3">
-                        <button data-full-only onclick="openAddItemModal()" class="px-4 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-semibold text-sm transition flex items-center gap-2 shadow">
+                        <button data-full-only data-handler-11="" class="px-4 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-semibold text-sm transition flex items-center gap-2 shadow">
                             <i class="fa-solid fa-plus"></i> Add New Stock
                         </button>
-                        <button data-full-only onclick="confirmResetData()" class="px-4 py-2.5 rounded-xl bg-slate-700 hover:bg-rose-900/60 text-slate-300 hover:text-rose-200 font-medium text-sm transition border border-slate-600 flex items-center gap-2">
+                        <button data-full-only data-handler-12="" class="px-4 py-2.5 rounded-xl bg-slate-700 hover:bg-rose-900/60 text-slate-300 hover:text-rose-200 font-medium text-sm transition border border-slate-600 flex items-center gap-2">
                             <i class="fa-solid fa-rotate-left"></i> Reset Defaults
                         </button>
-                        <button onclick="openChangePinModal()" class="px-4 py-2.5 rounded-xl bg-slate-700 hover:bg-slate-600 text-slate-200 font-medium text-sm transition border border-slate-600 flex items-center gap-2">
+                        <button data-handler-13="" class="px-4 py-2.5 rounded-xl bg-slate-700 hover:bg-slate-600 text-slate-200 font-medium text-sm transition border border-slate-600 flex items-center gap-2">
     <i class="fa-solid fa-key"></i> Change My PIN
 </button>
-                        <button onclick="lockAdmin()" class="px-3 py-2.5 rounded-xl bg-slate-900 text-slate-400 hover:text-white text-sm transition">
+                        <button data-handler-14="" class="px-3 py-2.5 rounded-xl bg-slate-900 text-slate-400 hover:text-white text-sm transition">
                             <i class="fa-solid fa-right-from-bracket"></i>
                         </button>
                     </div>
@@ -326,13 +326,13 @@
                 <!-- Admin Tabs: Orders vs Inventory -->
                 <div class="bg-slate-800/80 rounded-2xl border border-slate-700 overflow-hidden shadow-xl">
                     <div class="flex border-b border-slate-700 bg-slate-900/50 p-2 gap-2">
-                        <button id="tab-orders-btn" onclick="switchAdminTab('orders')" class="flex-1 sm:flex-none px-6 py-2.5 rounded-xl font-bold text-sm transition bg-raf-gold text-raf-900 shadow">
+                        <button id="tab-orders-btn" data-handler-15="" class="flex-1 sm:flex-none px-6 py-2.5 rounded-xl font-bold text-sm transition bg-raf-gold text-raf-900 shadow">
                             <i class="fa-solid fa-list-check mr-2"></i> Cadet Orders & Reservations
                         </button>
-                        <button id="tab-inventory-btn" onclick="switchAdminTab('inventory')" class="flex-1 sm:flex-none px-6 py-2.5 rounded-xl font-medium text-sm transition text-slate-400 hover:text-white">
+                        <button id="tab-inventory-btn" data-handler-16="" class="flex-1 sm:flex-none px-6 py-2.5 rounded-xl font-medium text-sm transition text-slate-400 hover:text-white">
                             <i class="fa-solid fa-boxes-packing mr-2"></i> Stock Inventory Manager
                         </button>
-                        <button id="tab-activity-btn" data-full-only style="display:none" onclick="switchAdminTab('activity')" class="flex-1 sm:flex-none px-6 py-2.5 rounded-xl font-medium text-sm transition text-slate-400 hover:text-white">
+                        <button id="tab-activity-btn" data-full-only style="display:none" data-handler-17="" class="flex-1 sm:flex-none px-6 py-2.5 rounded-xl font-medium text-sm transition text-slate-400 hover:text-white">
                             <i class="fa-solid fa-clock-rotate-left mr-2"></i> Admin Activity Log
                         </button>
                     </div>
@@ -342,11 +342,11 @@
                         <div class="flex flex-col md:flex-row items-center justify-between gap-4">
                             <div class="relative w-full md:w-80">
                                 <i class="fa-solid fa-magnifying-glass absolute left-3.5 top-3 text-slate-500 text-sm"></i>
-                                <input type="text" id="order-search" onkeyup="renderOrdersTable()" placeholder="Search cadet, item or Ref ID..." class="w-full bg-slate-900 border border-slate-700 rounded-xl pl-10 pr-4 py-2 text-sm text-slate-100 placeholder-slate-500 focus:outline-none focus:border-raf-gold">
+                                <input type="text" id="order-search" data-handler-18="" placeholder="Search cadet, item or Ref ID..." class="w-full bg-slate-900 border border-slate-700 rounded-xl pl-10 pr-4 py-2 text-sm text-slate-100 placeholder-slate-500 focus:outline-none focus:border-raf-gold">
                             </div>
                             <div class="flex items-center space-x-2 w-full md:w-auto">
                                 <span class="text-xs font-semibold text-slate-400 uppercase">Status Filter:</span>
-                                <select id="order-status-filter" onchange="renderOrdersTable()" class="bg-slate-900 border border-slate-700 rounded-xl px-3 py-2 text-sm text-slate-200 focus:outline-none focus:border-raf-gold">
+                                <select id="order-status-filter" data-handler-19="" class="bg-slate-900 border border-slate-700 rounded-xl px-3 py-2 text-sm text-slate-200 focus:outline-none focus:border-raf-gold">
                                     <option value="ALL">All Statuses</option>
                                     <option value="Pending">Pending Pickup</option>
                                     <option value="Ready">Ready for Issue</option>
@@ -379,7 +379,7 @@
                         <div class="flex flex-col sm:flex-row items-center justify-between gap-4">
                             <div class="relative w-full sm:w-80">
                                 <i class="fa-solid fa-magnifying-glass absolute left-3.5 top-3 text-slate-500 text-sm"></i>
-                                <input type="text" id="inventory-search" onkeyup="renderInventoryTable()" placeholder="Search garment or category..." class="w-full bg-slate-900 border border-slate-700 rounded-xl pl-10 pr-4 py-2 text-sm text-slate-100 placeholder-slate-500 focus:outline-none focus:border-raf-gold">
+                                <input type="text" id="inventory-search" data-handler-20="" placeholder="Search garment or category..." class="w-full bg-slate-900 border border-slate-700 rounded-xl pl-10 pr-4 py-2 text-sm text-slate-100 placeholder-slate-500 focus:outline-none focus:border-raf-gold">
                             </div>
                             <span class="text-xs text-slate-400">Click quantity controls to edit stock levels in real-time.</span>
                         </div>
@@ -408,7 +408,7 @@
                                 <h3 class="text-lg font-bold text-white">Admin Activity Log</h3>
                                 <p class="text-xs text-slate-400">Everything  and Sam Birthwright have done, newest first.</p>
                             </div>
-                            <select id="activity-admin-filter" onchange="renderActivityLog()" class="bg-slate-900 border border-slate-700 rounded-xl px-3 py-2 text-sm text-slate-200 focus:outline-none focus:border-raf-gold">
+                            <select id="activity-admin-filter" data-handler-21="" class="bg-slate-900 border border-slate-700 rounded-xl px-3 py-2 text-sm text-slate-200 focus:outline-none focus:border-raf-gold">
                                 <option value="ALL">All Admins</option>
                                 <option value=""></option>
                                 <option value="Sam Birthwright">Sam Birthwright</option>
@@ -462,7 +462,7 @@
                 <p class="font-bold text-white mb-1"><i class="fa-solid fa-location-dot text-raf-gold"></i> Pickup Instructions:</p>
                 <p>Present this reference code to the Stores NCO on duty during standard parade night hours.</p>
             </div>
-            <button onclick="closeSuccessModal()" class="w-full py-3.5 bg-raf-gold hover:bg-raf-gold-hover text-raf-900 font-bold rounded-xl transition shadow-lg">
+            <button data-handler-22="" class="w-full py-3.5 bg-raf-gold hover:bg-raf-gold-hover text-raf-900 font-bold rounded-xl transition shadow-lg">
                 Done / Start Another Order
             </button>
         </div>
@@ -475,7 +475,7 @@
                 <h3 class="text-lg font-bold text-white flex items-center gap-2">
                     <i class="fa-solid fa-box-open text-raf-gold"></i> Add New Inventory Item
                 </h3>
-                <button onclick="closeAddItemModal()" class="text-slate-400 hover:text-white">
+                <button data-handler-23="" class="text-slate-400 hover:text-white">
                     <i class="fa-solid fa-xmark text-lg"></i>
                 </button>
             </div>
@@ -516,8 +516,8 @@
                 </div>
             </div>
             <div class="flex justify-end space-x-3 pt-4 border-t border-slate-700">
-                <button onclick="closeAddItemModal()" class="px-4 py-2.5 rounded-xl text-slate-400 hover:text-white text-sm">Cancel</button>
-                <button onclick="saveNewInventoryItem()" class="px-5 py-2.5 bg-raf-gold hover:bg-raf-gold-hover text-raf-900 font-bold rounded-xl text-sm transition">
+                <button data-handler-24="" class="px-4 py-2.5 rounded-xl text-slate-400 hover:text-white text-sm">Cancel</button>
+                <button data-handler-25="" class="px-5 py-2.5 bg-raf-gold hover:bg-raf-gold-hover text-raf-900 font-bold rounded-xl text-sm transition">
                     Save to Stores
                 </button>
             </div>
@@ -531,7 +531,7 @@
             <h3 class="text-lg font-bold text-white flex items-center gap-2">
                 <i class="fa-solid fa-key text-raf-gold"></i> Change My PIN
             </h3>
-            <button onclick="closeChangePinModal()" class="text-slate-400 hover:text-white">
+            <button data-handler-26="" class="text-slate-400 hover:text-white">
                 <i class="fa-solid fa-xmark text-lg"></i>
             </button>
         </div>
@@ -550,8 +550,8 @@
             </div>
         </div>
         <div class="flex justify-end space-x-3 pt-4 border-t border-slate-700">
-            <button onclick="closeChangePinModal()" class="px-4 py-2.5 rounded-xl text-slate-400 hover:text-white text-sm">Cancel</button>
-            <button onclick="saveNewPin()" class="px-5 py-2.5 bg-raf-gold hover:bg-raf-gold-hover text-raf-900 font-bold rounded-xl text-sm transition">Save New PIN</button>
+            <button data-handler-27="" class="px-4 py-2.5 rounded-xl text-slate-400 hover:text-white text-sm">Cancel</button>
+            <button data-handler-28="" class="px-5 py-2.5 bg-raf-gold hover:bg-raf-gold-hover text-raf-900 font-bold rounded-xl text-sm transition">Save New PIN</button>
         </div>
     </div>
 </div>
@@ -565,25 +565,39 @@
                 </h3>
                 <p id="return-order-label" class="text-xs text-slate-400 mt-1"></p>
             </div>
-            <button onclick="closeReturnModal()" class="text-slate-400 hover:text-white">
+            <button data-handler-29="" class="text-slate-400 hover:text-white">
                 <i class="fa-solid fa-xmark text-lg"></i>
             </button>
         </div>
         <div>
             <div class="flex items-center justify-between mb-2">
                 <span class="text-xs font-semibold text-slate-300 uppercase tracking-wider">Tick what is being returned</span>
-                <button type="button" onclick="selectAllReturns()" class="text-xs text-raf-gold hover:underline">Select all</button>
+                <button type="button" data-handler-30="" class="text-xs text-raf-gold hover:underline">Select all</button>
             </div>
             <div id="return-list" class="space-y-2 max-h-72 overflow-y-auto custom-scrollbar"></div>
         </div>
         <div class="flex justify-end space-x-3 pt-4 border-t border-slate-700">
-            <button onclick="closeReturnModal()" class="px-4 py-2.5 rounded-xl text-slate-400 hover:text-white text-sm">Cancel</button>
-            <button onclick="submitReturn()" class="px-5 py-2.5 bg-raf-gold hover:bg-raf-gold-hover text-raf-900 font-bold rounded-xl text-sm transition">Confirm Return</button>
+            <button data-handler-31="" class="px-4 py-2.5 rounded-xl text-slate-400 hover:text-white text-sm">Cancel</button>
+            <button data-handler-32="" class="px-5 py-2.5 bg-raf-gold hover:bg-raf-gold-hover text-raf-900 font-bold rounded-xl text-sm transition">Confirm Return</button>
         </div>
     </div>
 </div>
     <!-- JAVASCRIPT APPLICATION LOGIC -->
     <script>
+        function esc(value) { return String(value ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])); }
+        document.addEventListener('click', event => {
+            const b = event.target.closest('button[data-command]');
+            if (!b) return;
+            const {command,id,arg} = b.dataset;
+            switch(command) {
+                case 'changeBasketQty': changeBasketQty(id, Number(arg)); break;
+                case 'adjustStock': adjustStock(id, Number(arg)); break;
+                case 'updateOrderStatus': updateOrderStatus(id,arg); break;
+                case 'deleteInventoryItem': deleteInventoryItem(id); break;
+                case 'openReturnModal': openReturnModal(id); break;
+            }
+        });
+
         // State Variables
         let inventory = [];
         let orders = [];
@@ -853,13 +867,13 @@
                 li.className = "flex items-center justify-between gap-3 bg-slate-900/80 rounded-xl px-3 py-2.5 border border-slate-700";
                 li.innerHTML = `
                     <div class="min-w-0">
-                        <div class="text-sm font-semibold text-white truncate">${item.title}</div>
-                        <div class="text-xs text-slate-400">${item.size} • ${item.gender}</div>
+                        <div class="text-sm font-semibold text-white truncate">${esc(item.title)}</div>
+                        <div class="text-xs text-slate-400">${esc(item.size)} • ${esc(item.gender)}</div>
                     </div>
                     <div class="flex items-center gap-1.5 shrink-0">
-                        <button type="button" onclick="changeBasketQty('${line.invId}', -1)" title="Remove one" class="w-6 h-6 rounded-md bg-slate-700 hover:bg-rose-600 text-white text-xs font-bold transition flex items-center justify-center">${line.qty === 1 ? '<i class="fa-solid fa-trash-can text-[10px]"></i>' : '-'}</button>
-                        <span class="w-6 text-center text-sm font-bold font-mono text-raf-gold">${line.qty}</span>
-                        <button type="button" onclick="changeBasketQty('${line.invId}', 1)" title="Add one" class="w-6 h-6 rounded-md bg-slate-700 hover:bg-emerald-600 text-white text-xs font-bold transition flex items-center justify-center">+</button>
+                        <button type="button" data-command="changeBasketQty" data-id="${esc(line.invId)}" data-arg="-1" title="Remove one" class="w-6 h-6 rounded-md bg-slate-700 hover:bg-rose-600 text-white text-xs font-bold transition flex items-center justify-center">${line.qty === 1 ? '<i class="fa-solid fa-trash-can text-[10px]"></i>' : '-'}</button>
+                        <span class="w-6 text-center text-sm font-bold font-mono text-raf-gold">${esc(line.qty)}</span>
+                        <button type="button" data-command="changeBasketQty" data-id="${esc(line.invId)}" data-arg="1" title="Add one" class="w-6 h-6 rounded-md bg-slate-700 hover:bg-emerald-600 text-white text-xs font-bold transition flex items-center justify-center">+</button>
                     </div>
                 `;
                 list.appendChild(li);
@@ -902,7 +916,7 @@
                 document.getElementById('modal-cadet-name').innerText = `${cadetName} (${cadetFlight})`;
                 document.getElementById('modal-items-list').innerHTML = basket.map(b => {
                     const item = inventory.find(i => i.id === b.invId);
-                    return `<li class="flex justify-between gap-3 text-xs"><span class="text-white">${b.qty} × ${item ? item.title : 'Item'}</span><span class="text-slate-400 text-right shrink-0">${item ? item.size : ''}</span></li>`;
+                    return `<li class="flex justify-between gap-3 text-xs"><span class="text-white">${esc(b.qty)} × ${esc(item ? item.title : 'Item')}</span><span class="text-slate-400 text-right shrink-0">${esc(item ? item.size : '')}</span></li>`;
                 }).join('');
                 
                 document.getElementById('success-modal').classList.remove('hidden');
@@ -1082,31 +1096,31 @@
                 else statusBadge = `<span class="px-2.5 py-1 rounded-full text-xs font-bold bg-rose-500/10 text-rose-400 border border-rose-500/30">Cancelled</span>`;
 
                 tr.innerHTML = `
-                    <td class="p-4 font-mono font-bold text-raf-gold">${o.id}</td>
+                    <td class="p-4 font-mono font-bold text-raf-gold">${esc(o.id)}</td>
                     <td class="p-4">
-                        <div class="font-bold text-white">${o.cadet_name}</div>
-                        <div class="text-xs text-slate-400">${o.flight} • ID: ${o.cadet_id}</div>
+                        <div class="font-bold text-white">${esc(o.cadet_name)}</div>
+                        <div class="text-xs text-slate-400">${esc(o.flight)} • ID: ${esc(o.cadet_id)}</div>
                     </td>
                     <td class="p-4 space-y-2">
                         ${o.items ? o.items.map(i => `
                             <div>
-                                <div class="font-medium text-slate-200">${i.qty > 1 ? `<span class="text-raf-gold font-bold">${i.qty} ×</span> ` : ''}${i.title}</div>
-                                <div class="text-xs text-slate-400">${i.category}${i.returned ? ` • <span class="text-emerald-400">${i.returned} returned</span>` : ''}</div>
+                                <div class="font-medium text-slate-200">${i.qty > 1 ? `<span class="text-raf-gold font-bold">${esc(i.qty)} ×</span> ` : ''}${esc(i.title)}</div>
+                                <div class="text-xs text-slate-400">${esc(i.category)}${i.returned ? ` • <span class="text-emerald-400">${esc(i.returned)} returned</span>` : ''}</div>
                             </div>
                         `).join('') : ''}
                     </td>
                     <td class="p-4 text-xs font-semibold text-slate-300 space-y-2">
                         ${o.items ? o.items.map(i => `
-                            <div class="leading-[2.5rem]">${i.size} <span class="text-slate-500">(${i.gender})</span></div>
+                            <div class="leading-[2.5rem]">${esc(i.size)} <span class="text-slate-500">(${esc(i.gender)})</span></div>
                         `).join('') : ''}
                     </td>
-                    <td class="p-4 text-xs text-slate-400">${o.timestamp}</td>
+                    <td class="p-4 text-xs text-slate-400">${esc(o.timestamp)}</td>
                     <td class="p-4">${statusBadge}</td>
                     <td class="p-4 text-right space-x-1">
                         ${o.status !== 'Fulfilled' && o.status !== 'Cancelled' ? `
-                            <button onclick="updateOrderStatus('${o.id}', 'Ready')" title="Mark Ready" class="p-2 rounded-lg bg-blue-600/20 text-blue-400 hover:bg-blue-600 hover:text-white transition text-xs"><i class="fa-solid fa-box font-bold"></i> Ready</button>
-                            <button onclick="updateOrderStatus('${o.id}', 'Fulfilled')" title="Issue to Cadet" class="p-2 rounded-lg bg-emerald-600/20 text-emerald-400 hover:bg-emerald-600 hover:text-white transition text-xs"><i class="fa-solid fa-check font-bold"></i> Issue</button>
-                            <button onclick="updateOrderStatus('${o.id}', 'Cancelled')" title="Cancel & Return Stock" class="p-2 rounded-lg bg-rose-600/20 text-rose-400 hover:bg-rose-600 hover:text-white transition text-xs"><i class="fa-solid fa-xmark"></i></button>
+                            <button data-command="updateOrderStatus" data-id="${esc(o.id)}" data-arg="Ready" title="Mark Ready" class="p-2 rounded-lg bg-blue-600/20 text-blue-400 hover:bg-blue-600 hover:text-white transition text-xs"><i class="fa-solid fa-box font-bold"></i> Ready</button>
+                            <button data-command="updateOrderStatus" data-id="${esc(o.id)}" data-arg="Fulfilled" title="Issue to Cadet" class="p-2 rounded-lg bg-emerald-600/20 text-emerald-400 hover:bg-emerald-600 hover:text-white transition text-xs"><i class="fa-solid fa-check font-bold"></i> Issue</button>
+                            <button data-command="updateOrderStatus" data-id="${esc(o.id)}" data-arg="Cancelled" title="Cancel & Return Stock" class="p-2 rounded-lg bg-rose-600/20 text-rose-400 hover:bg-rose-600 hover:text-white transition text-xs"><i class="fa-solid fa-xmark"></i></button>
                         ` : `${o.status === 'Fulfilled' ? returnButtonHtml(o) : '<span class="text-xs text-slate-500">Completed</span>'}`}
                     </td>
                 `;
@@ -1150,19 +1164,19 @@
                 const tr = document.createElement('tr');
                 tr.className = "hover:bg-slate-800/40 transition";
                 tr.innerHTML = `
-                    <td class="p-4 font-bold text-white">${item.title}</td>
-                    <td class="p-4 text-xs text-slate-300">${item.category}</td>
-                    <td class="p-4 text-xs font-semibold text-slate-400">${item.gender}</td>
-                    <td class="p-4 text-xs font-mono text-raf-gold">${item.size}</td>
+                    <td class="p-4 font-bold text-white">${esc(item.title)}</td>
+                    <td class="p-4 text-xs text-slate-300">${esc(item.category)}</td>
+                    <td class="p-4 text-xs font-semibold text-slate-400">${esc(item.gender)}</td>
+                    <td class="p-4 text-xs font-mono text-raf-gold">${esc(item.size)}</td>
                     <td class="p-4">
                         <div class="flex items-center space-x-2">
-                            <button onclick="adjustStock('${item.id}', -1)" class="w-7 h-7 rounded-lg bg-slate-700 hover:bg-rose-600 text-white font-bold text-xs transition flex items-center justify-center">-</button>
-                            <span class="w-8 text-center font-bold font-mono ${item.qty === 0 ? 'text-rose-400' : 'text-emerald-400'}">${item.qty}</span>
-                            <button onclick="adjustStock('${item.id}', 1)" class="w-7 h-7 rounded-lg bg-slate-700 hover:bg-emerald-600 text-white font-bold text-xs transition flex items-center justify-center">+</button>
+                            <button data-command="adjustStock" data-id="${esc(item.id)}" data-arg="-1" class="w-7 h-7 rounded-lg bg-slate-700 hover:bg-rose-600 text-white font-bold text-xs transition flex items-center justify-center">-</button>
+                            <span class="w-8 text-center font-bold font-mono ${item.qty === 0 ? 'text-rose-400' : 'text-emerald-400'}">${esc(item.qty)}</span>
+                            <button data-command="adjustStock" data-id="${esc(item.id)}" data-arg="1" class="w-7 h-7 rounded-lg bg-slate-700 hover:bg-emerald-600 text-white font-bold text-xs transition flex items-center justify-center">+</button>
                         </div>
                     </td>
                     <td class="p-4 text-right">
-                        <button onclick="deleteInventoryItem('${item.id}')" class="p-2 text-slate-500 hover:text-rose-400 transition">
+                        <button data-command="deleteInventoryItem" data-id="${esc(item.id)}" class="p-2 text-slate-500 hover:text-rose-400 transition">
                             <i class="fa-solid fa-trash-can"></i>
                         </button>
                     </td>
@@ -1303,10 +1317,10 @@
             }
             tbody.innerHTML = entries.map(e => `
                 <tr class="hover:bg-slate-800/40 transition">
-                    <td class="p-4 text-xs text-slate-400 whitespace-nowrap">${e.time}</td>
-                    <td class="p-4 font-bold text-white whitespace-nowrap">${e.admin_name}</td>
-                    <td class="p-4 text-xs font-semibold text-raf-gold whitespace-nowrap">${e.action}</td>
-                    <td class="p-4 text-slate-300">${e.details}</td>
+                    <td class="p-4 text-xs text-slate-400 whitespace-nowrap">${esc(e.time)}</td>
+                    <td class="p-4 font-bold text-white whitespace-nowrap">${esc(e.admin_name)}</td>
+                    <td class="p-4 text-xs font-semibold text-raf-gold whitespace-nowrap">${esc(e.action)}</td>
+                    <td class="p-4 text-slate-300">${esc(e.details)}</td>
                 </tr>
             `).join('');
         }
@@ -1376,7 +1390,7 @@ async function saveNewPin() {
 function returnButtonHtml(o) {
     const remaining = (o.items || []).reduce((acc, i) => acc + (i.qty - (i.returned || 0)), 0);
     if (remaining <= 0) return `<span class="text-xs text-slate-500">All returned</span>`;
-    return `<button onclick="openReturnModal('${o.id}')" title="Return items" class="p-2 rounded-lg bg-slate-600/30 text-slate-200 hover:bg-raf-gold hover:text-raf-900 transition text-xs"><i class="fa-solid fa-rotate-left font-bold"></i> Return</button>`;
+    return `<button data-command="openReturnModal" data-id="${esc(o.id)}" title="Return items" class="p-2 rounded-lg bg-slate-600/30 text-slate-200 hover:bg-raf-gold hover:text-raf-900 transition text-xs"><i class="fa-solid fa-rotate-left font-bold"></i> Return</button>`;
 }
 
 function openReturnModal(orderId) {
@@ -1393,9 +1407,9 @@ function openReturnModal(orderId) {
             const label = document.createElement('label');
             label.className = "flex items-center gap-3 bg-slate-900/80 rounded-xl px-3 py-2.5 border border-slate-700 cursor-pointer hover:border-raf-gold transition";
             label.innerHTML = `
-                <input type="checkbox" class="return-check w-4 h-4 accent-yellow-500" data-inv-id="${i.inv_id}">
-                <span class="flex-1 text-sm font-semibold text-white">${i.title}</span>
-                <span class="text-xs text-slate-400">${i.size} (${i.gender})</span>
+                <input type="checkbox" class="return-check w-4 h-4 accent-yellow-500" data-inv-id="${esc(i.inv_id)}">
+                <span class="flex-1 text-sm font-semibold text-white">${esc(i.title)}</span>
+                <span class="text-xs text-slate-400">${esc(i.size)} (${esc(i.gender)})</span>
             `;
             list.appendChild(label);
         }
@@ -1413,7 +1427,7 @@ function selectAllReturns() {
 }
 
 async function submitReturn() {
-    const counts = {};
+    const counts = Object.create(null);
     document.querySelectorAll('.return-check:checked').forEach(c => {
         const id = c.dataset.invId;
         counts[id] = (counts[id] || 0) + 1;
@@ -1451,7 +1465,7 @@ async function submitReturn() {
             const icon = type === 'success' ? 'fa-circle-check' : type === 'error' ? 'fa-triangle-exclamation' : 'fa-circle-info';
 
             toast.className = `pointer-events-auto flex items-center space-x-3 px-4 py-3 rounded-xl shadow-2xl text-white text-sm font-semibold transform transition-all duration-300 translate-y-2 opacity-0 ${bgColor}`;
-            toast.innerHTML = `<i class="fa-solid ${icon}"></i> <span>${message}</span>`;
+            toast.innerHTML = `<i class="fa-solid ${icon}"></i> <span>${esc(message)}</span>`;
 
             container.appendChild(toast);
             setTimeout(() => toast.classList.remove('translate-y-2', 'opacity-0'), 10);
@@ -1460,6 +1474,40 @@ async function submitReturn() {
                 setTimeout(() => toast.remove(), 300);
             }, 3500);
         }
+
+        document.querySelectorAll("[data-handler-0]").forEach(el => el.addEventListener("click", () => { switchTab('cadet'); }));
+        document.querySelectorAll("[data-handler-1]").forEach(el => el.addEventListener("click", () => { switchTab('cadet'); }));
+        document.querySelectorAll("[data-handler-2]").forEach(el => el.addEventListener("click", () => { switchTab('admin'); }));
+        document.querySelectorAll("[data-handler-3]").forEach(el => el.addEventListener("click", () => { setGenderFilter('Male'); }));
+        document.querySelectorAll("[data-handler-4]").forEach(el => el.addEventListener("click", () => { setGenderFilter('Female'); }));
+        document.querySelectorAll("[data-handler-5]").forEach(el => el.addEventListener("click", () => { setGenderFilter('All'); }));
+        document.querySelectorAll("[data-handler-6]").forEach(el => el.addEventListener("change", () => { handleItemChange(); }));
+        document.querySelectorAll("[data-handler-7]").forEach(el => el.addEventListener("change", () => { handleSizeChange(); }));
+        document.querySelectorAll("[data-handler-8]").forEach(el => el.addEventListener("click", () => { addToOrder(); }));
+        document.querySelectorAll("[data-handler-9]").forEach(el => el.addEventListener("click", () => { submitReservation(); }));
+        document.querySelectorAll("[data-handler-10]").forEach(el => el.addEventListener("click", () => { unlockAdmin(); }));
+        document.querySelectorAll("[data-handler-11]").forEach(el => el.addEventListener("click", () => { openAddItemModal(); }));
+        document.querySelectorAll("[data-handler-12]").forEach(el => el.addEventListener("click", () => { confirmResetData(); }));
+        document.querySelectorAll("[data-handler-13]").forEach(el => el.addEventListener("click", () => { openChangePinModal(); }));
+        document.querySelectorAll("[data-handler-14]").forEach(el => el.addEventListener("click", () => { lockAdmin(); }));
+        document.querySelectorAll("[data-handler-15]").forEach(el => el.addEventListener("click", () => { switchAdminTab('orders'); }));
+        document.querySelectorAll("[data-handler-16]").forEach(el => el.addEventListener("click", () => { switchAdminTab('inventory'); }));
+        document.querySelectorAll("[data-handler-17]").forEach(el => el.addEventListener("click", () => { switchAdminTab('activity'); }));
+        document.querySelectorAll("[data-handler-18]").forEach(el => el.addEventListener("keyup", () => { renderOrdersTable(); }));
+        document.querySelectorAll("[data-handler-19]").forEach(el => el.addEventListener("change", () => { renderOrdersTable(); }));
+        document.querySelectorAll("[data-handler-20]").forEach(el => el.addEventListener("keyup", () => { renderInventoryTable(); }));
+        document.querySelectorAll("[data-handler-21]").forEach(el => el.addEventListener("change", () => { renderActivityLog(); }));
+        document.querySelectorAll("[data-handler-22]").forEach(el => el.addEventListener("click", () => { closeSuccessModal(); }));
+        document.querySelectorAll("[data-handler-23]").forEach(el => el.addEventListener("click", () => { closeAddItemModal(); }));
+        document.querySelectorAll("[data-handler-24]").forEach(el => el.addEventListener("click", () => { closeAddItemModal(); }));
+        document.querySelectorAll("[data-handler-25]").forEach(el => el.addEventListener("click", () => { saveNewInventoryItem(); }));
+        document.querySelectorAll("[data-handler-26]").forEach(el => el.addEventListener("click", () => { closeChangePinModal(); }));
+        document.querySelectorAll("[data-handler-27]").forEach(el => el.addEventListener("click", () => { closeChangePinModal(); }));
+        document.querySelectorAll("[data-handler-28]").forEach(el => el.addEventListener("click", () => { saveNewPin(); }));
+        document.querySelectorAll("[data-handler-29]").forEach(el => el.addEventListener("click", () => { closeReturnModal(); }));
+        document.querySelectorAll("[data-handler-30]").forEach(el => el.addEventListener("click", () => { selectAllReturns(); }));
+        document.querySelectorAll("[data-handler-31]").forEach(el => el.addEventListener("click", () => { closeReturnModal(); }));
+        document.querySelectorAll("[data-handler-32]").forEach(el => el.addEventListener("click", () => { submitReturn(); }));
     </script>
 </body>
 </html>

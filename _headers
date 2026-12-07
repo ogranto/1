@@ -1,0 +1,5 @@
+/*
+  X-Content-Type-Options: nosniff
+  Referrer-Policy: no-referrer
+  X-Frame-Options: DENY
+  Content-Security-Policy: default-src 'self'; script-src 'self' https://cdn.tailwindcss.com 'sha256-ilnFWCdsHMBOSpE9UCo6GhCe4ywLBJs9tAicTONcZlc=' 'sha256-gCZh3QAnRiN0MAONsV0JtOsphZEKxx44FSXuYjSbVCQ='; style-src 'self' 'unsafe-inline' https://cdnjs.cloudflare.com https://fonts.googleapis.com; font-src 'self' https://cdnjs.cloudflare.com https://fonts.gstatic.com; img-src 'self' https://pbs.twimg.com https://lh3.googleusercontent.com data:; connect-src 'self'; object-src 'none'; base-uri 'none'; frame-ancestors 'none'; form-action 'self'

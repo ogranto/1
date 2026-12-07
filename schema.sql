@@ -1,9 +1,5 @@
-DROP TABLE IF EXISTS inventory;
-DROP TABLE IF EXISTS orders;
-DROP TABLE IF EXISTS order_items;
-DROP TABLE IF EXISTS activity_log;
 
-CREATE TABLE inventory (
+CREATE TABLE IF NOT EXISTS inventory (
     id TEXT PRIMARY KEY,
     title TEXT NOT NULL,
     category TEXT NOT NULL,
@@ -12,7 +8,7 @@ CREATE TABLE inventory (
     qty INTEGER NOT NULL
 );
 
-CREATE TABLE orders (
+CREATE TABLE IF NOT EXISTS orders (
     id TEXT PRIMARY KEY,
     cadet_name TEXT NOT NULL,
     flight TEXT NOT NULL,
@@ -21,7 +17,7 @@ CREATE TABLE orders (
     status TEXT NOT NULL
 );
 
-CREATE TABLE order_items (
+CREATE TABLE IF NOT EXISTS order_items (
     order_id TEXT,
     inv_id TEXT,
     title TEXT,
@@ -32,7 +28,7 @@ CREATE TABLE order_items (
     FOREIGN KEY(order_id) REFERENCES orders(id)
 );
 
-CREATE TABLE activity_log (
+CREATE TABLE IF NOT EXISTS activity_log (
     id INTEGER PRIMARY KEY AUTOINCREMENT,
     time TEXT NOT NULL,
     admin_name TEXT NOT NULL,
